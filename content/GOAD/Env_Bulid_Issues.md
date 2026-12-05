@@ -1,4 +1,4 @@
-# GOAD 环境搭建踩坑记录：SQL Server 组件安装与 SSMS 卡死问题
+# GOAD完整版 环境搭建踩坑记录：SQL Server 组件安装与 SSMS 卡死问题
 
 ## 背景
 
@@ -51,11 +51,11 @@ C:\setup\mssql\media\setup.exe /configurationfile=C:\setup\mssql\sql_conf.ini /I
 
 参数说明：
 
-| 参数 | 作用 |
-| --- | --- |
-| `/configurationfile=` | 指定应答文件，里面的实例名、认证模式、服务账户、排序规则、TCP 端口等都是 GOAD 预设好的。**必须写绝对路径。** |
-| `/IACCEPTSQLSERVERLICENSETERMS` | 静默安装时必须显式接受许可协议，否则直接退出。 |
-| `/QUIET` | 无界面安装，进度只写日志。 |
+| 参数                            | 作用                                                                                                         |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `/configurationfile=`           | 指定应答文件，里面的实例名、认证模式、服务账户、排序规则、TCP 端口等都是 GOAD 预设好的。**必须写绝对路径。** |
+| `/IACCEPTSQLSERVERLICENSETERMS` | 静默安装时必须显式接受许可协议，否则直接退出。                                                               |
+| `/QUIET`                        | 无界面安装，进度只写日志。                                                                                   |
 
 安装日志默认在 `C:\Program Files\Microsoft SQL Server\<版本>\Setup Bootstrap\Log\` 下，失败时先看这份日志。
 
@@ -123,10 +123,10 @@ grep -n -A5 "\[mssql_ssms\]" ad/GOAD/data/inventory
 
 ## 四、排查清单
 
-| 现象 | 可能原因 | 处理方式 |
-| --- | --- | --- |
-| 剧本卡在下载 SQL 安装包 | 微软 CDN 下载超时 | 按第一节手动下载并用 `setup.exe /configurationfile=` 安装 |
-| `setup.exe` 一闪而过，没装 | 缺 `/IACCEPTSQLSERVERLICENSETERMS`，或 `sql_conf.ini` 路径不是绝对路径 | 补全参数，检查 ini 路径 |
-| 装完 SQL 但攻击链打不通 | `sql_conf.ini` 与剧本里预期的服务账户/密码不一致 | 使用 GOAD 原版 ini，或同步修改剧本变量 |
-| 部署一直不结束 | SSMS 安装器挂起 | 按第三节从 inventory 删掉该主机 |
-| `sed` 跑完 inventory 没变化 | 工作目录不对，相对路径没找到文件 | `cd` 到项目根目录后重跑，并用 grep 复查 |
+| 现象                        | 可能原因                                                               | 处理方式                                                  |
+| --------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------- |
+| 剧本卡在下载 SQL 安装包     | 微软 CDN 下载超时                                                      | 按第一节手动下载并用 `setup.exe /configurationfile=` 安装 |
+| `setup.exe` 一闪而过，没装  | 缺 `/IACCEPTSQLSERVERLICENSETERMS`，或 `sql_conf.ini` 路径不是绝对路径 | 补全参数，检查 ini 路径                                   |
+| 装完 SQL 但攻击链打不通     | `sql_conf.ini` 与剧本里预期的服务账户/密码不一致                       | 使用 GOAD 原版 ini，或同步修改剧本变量                    |
+| 部署一直不结束              | SSMS 安装器挂起                                                        | 按第三节从 inventory 删掉该主机                           |
+| `sed` 跑完 inventory 没变化 | 工作目录不对，相对路径没找到文件                                       | `cd` 到项目根目录后重跑，并用 grep 复查                   |
