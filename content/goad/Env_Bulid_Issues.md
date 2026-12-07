@@ -1,5 +1,5 @@
 ---
-title: goad Writeups
+title: GOAD 环境搭建踩坑记录
 ---
 
 # GOAD完整版 环境搭建踩坑记录：SQL Server 组件安装与 SSMS 卡死问题

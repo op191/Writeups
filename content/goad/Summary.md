@@ -1,5 +1,5 @@
 ---
-title: goad Writeups
+title: Summary Writeups
 ---
 
 

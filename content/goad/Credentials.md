@@ -1,5 +1,5 @@
 ---
-title: goad Writeups
+title: Credentials
 ---
 
 SMB         192.168.56.22   445    CASTELBLACK      [*] Windows 10 / Server 2019 Build 17763 x64 (name:CASTELBLACK) (domain:north.sevenkingdoms.local) (signing:False) (SMBv1:False)

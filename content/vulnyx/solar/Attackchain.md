@@ -1,5 +1,5 @@
 ---
-title: solar Writeups
+title: Solar 攻击链
 ---
 
 1.发现web端口开放443, 查看证书SAN字段,发现两个域名  
