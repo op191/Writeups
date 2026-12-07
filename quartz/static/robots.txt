@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://op191.github.io/Writeups/sitemap.xml
